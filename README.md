@@ -4,7 +4,7 @@
 
 | Field | Details |
 |-------|---------|
-| Name | Jahnvi Sharma |
+| Name | Jahnavi Sharma |
 | ERP | RU-26-02208 |
 | Section | B1 |
 | University | Rungta International Skills University |
