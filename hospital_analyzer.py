@@ -1,11 +1,24 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+import csv
+from pathlib import Path
+
+
+
+# BASE_DIR = Path(__file__).resolve().parent
+# default_csv = BASE_DIR / "patients.csv"
 
 
 # 1. Load CSV file
 def load_data(file_name):
     try:
-        data = pd.read_csv(file_name)
+        data = pd.read_csv(
+            file_name,
+            sep=None,
+            engine="python",
+            skipinitialspace=True
+        )
+        data.columns = data.columns.str.strip()
         print("File loaded successfully!")
         return data
 
@@ -25,9 +38,10 @@ def load_data(file_name):
 # 2. Clean and validate data
 def clean_data(data):
     required_columns = [
-        "Patient_ID", "Age", "Admit_Date",
-        "Discharge_Date", "Department", "Gender"
+        "Patient_ID", "Age", "Gender",
+        "Department", "Admit_Date", "Discharge_Date"
     ]
+
 
     missing_columns = [
         col for col in required_columns if col not in data.columns
@@ -38,6 +52,8 @@ def clean_data(data):
         return None
 
     data = data.copy()
+    for column in data.select_dtypes(include="object"):
+        data[column] = data[column].str.strip()
 
     # Remove duplicate patient records
     before = len(data)
@@ -58,12 +74,14 @@ def clean_data(data):
 
     # Convert dates
     data["Admit_Date"] = pd.to_datetime(
-        data["Admit_Date"], errors="coerce"
-    )
+    data["Admit_Date"],
+    format="%d-%m-%Y",
+    errors="coerce")
 
     data["Discharge_Date"] = pd.to_datetime(
-        data["Discharge_Date"], errors="coerce"
-    )
+         data["Discharge_Date"],
+         format="%d-%m-%Y",
+         errors="coerce")
 
     # Remove records with invalid dates
     data = data.dropna(
@@ -280,3 +298,4 @@ def main():
 # Execute program
 if __name__ == "__main__":
     main()
+
