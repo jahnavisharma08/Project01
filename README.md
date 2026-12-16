@@ -301,7 +301,7 @@ The Hospital Patient Data Analyzer loads patient records, cleans them, and gives
 
 ## Author
 
-**Jahnvi Sharma**
+**Jahnavi Sharma**
 ERP: RU-26-
 Section: B1
 Rungta International Skills University
